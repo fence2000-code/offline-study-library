@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f4">
+    <meta name="description" content="A private, offline-first library for your study materials.">
+    <title>Study Shelf — your offline study library</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Study Shelf home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>study<span class="brand-light">shelf</span></span>
+      </a>
+      <div class="offline-status"><span class="status-dot" aria-hidden="true"></span><span id="connection-status">Checking connection…</span></div>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL STUDY LIBRARY</p>
+          <h1 id="page-title">A little more organized.<br><span>Ready when you are.</span></h1>
+          <p class="intro-copy">Keep your class materials together and close at hand—even when the internet isn’t.</p>
+        </div>
+        <div class="intro-art" aria-hidden="true"><div class="book book-back"></div><div class="book book-mid"></div><div class="book book-front"><span>GOOD<br>NOTES<br>LIVE HERE</span></div><span class="sparkle">✳</span></div>
+      </section>
+
+      <section class="library-section" aria-labelledby="library-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR COLLECTION</p>
+            <h2 id="library-title">Study materials <span id="material-count" class="count">0</span></h2>
+          </div>
+          <button class="primary-button" id="show-add" type="button"><span aria-hidden="true">＋</span> Add materials</button>
+        </div>
+
+        <form class="add-panel" id="add-form" hidden>
+          <div class="panel-heading">
+            <div><p class="eyebrow">GROW YOUR SHELF</p><h3>Add a study material</h3></div>
+            <button class="icon-button" id="hide-add" type="button" aria-label="Close add form">×</button>
+          </div>
+          <div class="form-grid">
+            <label>Title <span class="required">*</span><input id="title-input" name="title" type="text" maxlength="120" placeholder="e.g. Cell structure lecture" required></label>
+            <label>Course or subject <span class="required">*</span><input id="course-input" name="course" type="text" maxlength="80" placeholder="e.g. Biology 101" required></label>
+            <label class="wide">Description <span class="optional">(optional)</span><textarea id="description-input" name="description" rows="2" maxlength="300" placeholder="A few words to help you find this later"></textarea></label>
+            <label class="file-picker wide">Choose a file <span class="required">*</span><input id="file-input" name="file" type="file" required><span class="file-hint">Files are saved on this computer in this browser.</span></label>
+          </div>
+          <div class="form-footer"><p id="form-message" class="form-message" role="status" aria-live="polite"></p><button class="primary-button" id="save-button" type="submit">Save to my shelf</button></div>
+        </form>
+
+        <label class="search-box"><span class="search-icon" aria-hidden="true">⌕</span><span class="sr-only">Search study materials</span><input id="search-input" type="search" placeholder="Search by title, course, or description…" autocomplete="off"><kbd>/</kbd></label>
+        <div id="materials-list" class="materials-list" aria-live="polite"></div>
+        <div id="empty-state" class="empty-state">
+          <div class="empty-illustration" aria-hidden="true">✳</div>
+          <h3>Your shelf is ready for its first book.</h3>
+          <p>Add class notes, readings, slides, or videos to get started.</p>
+          <button class="text-button" id="empty-add" type="button">＋ Add your first material</button>
+        </div>
+        <p id="storage-error" class="storage-error" role="alert" hidden></p>
+      </section>
+
+      <footer><span>Made for curious minds.</span><span>Private by design · Stored on this computer</span></footer>
+    </main>
+  </body>
+</html>
